@@ -11,16 +11,6 @@
   },
   {
     "id": 2,
-    "email": "teacher@tunedu.tn",
-    "password": "teacher123",
-    "firstName": "Fatma",
-    "lastName": "Trabelsi",
-    "role": "TEACHER",
-    "avatarUrl": "https://ui-avatars.com/api/?name=Fatma+Trabelsi",
-    "dateJoined": "2023-09-01"
-  },
-  {
-    "id": 3,
     "email": "admin@tunedu.tn",
     "password": "admin123",
     "firstName": "Mohamed",
@@ -30,7 +20,7 @@
     "dateJoined": "2023-06-01"
   },
   {
-    "id": 4,
+    "id": 3,
     "email": "leila@tunedu.tn",
     "password": "student123",
     "firstName": "Leila",

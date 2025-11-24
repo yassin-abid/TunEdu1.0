@@ -13,7 +13,7 @@ export class AuthService {
   isAuthenticated = computed(() => !!this.currentUser());
   isAdmin = computed(() => {
     const user = this.currentUser();
-    return user?.role === 'ADMIN' || user?.role === 'TEACHER';
+    return user?.role === 'ADMIN';
   });
 
   private loginAttempts = signal<number>(0);
@@ -167,5 +167,53 @@ export class AuthService {
   private generateToken(user: User): string {
     // Simulate JWT token
     return btoa(JSON.stringify({ id: user.id, email: user.email, timestamp: Date.now() }));
+  }
+
+  // User management methods (admin only)
+  getAllUsersForManagement(): any[] {
+    return this.getAllUsers();
+  }
+
+  getRegisteredUsers(): any[] {
+    const registeredUsersStr = localStorage.getItem('tunedu_registered_users');
+    return registeredUsersStr ? JSON.parse(registeredUsersStr) : [];
+  }
+
+  updateUser(userId: number, updates: Partial<User>): boolean {
+    const registeredUsers = this.getRegisteredUsers();
+    const userIndex = registeredUsers.findIndex(u => u.id === userId);
+    
+    if (userIndex !== -1) {
+      registeredUsers[userIndex] = { ...registeredUsers[userIndex], ...updates };
+      localStorage.setItem('tunedu_registered_users', JSON.stringify(registeredUsers));
+      
+      // Update current user if it's the same user
+      if (this.currentUser()?.id === userId) {
+        this.currentUser.set(registeredUsers[userIndex]);
+        localStorage.setItem('tunedu_user', JSON.stringify(registeredUsers[userIndex]));
+      }
+      
+      return true;
+    }
+    
+    return false;
+  }
+
+  deleteUser(userId: number): boolean {
+    const registeredUsers = this.getRegisteredUsers();
+    const filteredUsers = registeredUsers.filter(u => u.id !== userId);
+    
+    if (filteredUsers.length < registeredUsers.length) {
+      localStorage.setItem('tunedu_registered_users', JSON.stringify(filteredUsers));
+      
+      // Logout if deleting current user
+      if (this.currentUser()?.id === userId) {
+        this.logout();
+      }
+      
+      return true;
+    }
+    
+    return false;
   }
 }

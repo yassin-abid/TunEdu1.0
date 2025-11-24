@@ -29,7 +29,13 @@ export const routes: Routes = [
     path: 'admin',
     loadComponent: () => import('./features/admin/admin-dashboard/admin-dashboard').then(m => m.AdminDashboard),
     canActivate: [authGuard, adminGuard]
-  },  // Browse hierarchy
+  },
+  {
+    path: 'admin/users',
+    loadComponent: () => import('./features/admin/user-management/user-management').then(m => m.UserManagement),
+    canActivate: [authGuard, adminGuard]
+  },
+  // Browse hierarchy
   {
     path: 'browse',
     loadComponent: () => import('./features/browse/levels/levels').then(m => m.Levels),

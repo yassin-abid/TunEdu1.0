@@ -41,6 +41,14 @@ export class AdminDashboard {
         { label: 'Voir toutes les matières', route: '/browse', color: 'blue' },
         { label: 'Créer une nouvelle matière', route: '/subjects/new', color: 'green' }
       ]
+    },
+    {
+      title: 'Gestion des Utilisateurs',
+      description: 'Voir, modifier ou supprimer les utilisateurs inscrits',
+      icon: '👥',
+      actions: [
+        { label: 'Gérer les utilisateurs', route: '/admin/users', color: 'purple' }
+      ]
     }
   ];
 
