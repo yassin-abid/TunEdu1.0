@@ -2,6 +2,7 @@ import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DataService } from '../../../core/services/data.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { ActivityService } from '../../../core/services/activity.service';
@@ -19,6 +20,7 @@ export class LessonDetail implements OnInit {
   private dataService = inject(DataService);
   private authService = inject(AuthService);
   private activityService = inject(ActivityService);
+  private sanitizer = inject(DomSanitizer);
 
   currentUser = this.authService.currentUser;
   isAdmin = this.authService.isAdmin;
@@ -120,6 +122,19 @@ export class LessonDetail implements OnInit {
     // Use userName from comment itself (already stored)
     const comment = this.comments().find(c => c.userId === userId);
     return comment?.userName || `Utilisateur ${userId}`;
+  }
+
+  getSafeVideoUrl(url: string): SafeResourceUrl {
+    // Convert YouTube watch URLs to embed URLs
+    let embedUrl = url;
+    if (url.includes('youtube.com/watch?v=')) {
+      const videoId = url.split('v=')[1]?.split('&')[0];
+      embedUrl = `https://www.youtube.com/embed/${videoId}`;
+    } else if (url.includes('youtu.be/')) {
+      const videoId = url.split('youtu.be/')[1]?.split('?')[0];
+      embedUrl = `https://www.youtube.com/embed/${videoId}`;
+    }
+    return this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
   }
 
   openExercise(exercise: Exercise): void {

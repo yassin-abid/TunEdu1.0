@@ -24,15 +24,69 @@ export class DataService {
   }
 
   private loadFromLocalStorage(): void {
+    // Load subjects (merge JSON + localStorage)
+    const subjectsStr = localStorage.getItem('tunedu_subjects');
+    if (subjectsStr) {
+      const storedSubjects = JSON.parse(subjectsStr);
+      this.subjects.set([...subjectsData as Subject[], ...storedSubjects]);
+    }
+
+    // Load lessons (merge JSON + localStorage)
+    const lessonsStr = localStorage.getItem('tunedu_lessons');
+    if (lessonsStr) {
+      const storedLessons = JSON.parse(lessonsStr);
+      this.lessons.set([...lessonsData as Lesson[], ...storedLessons]);
+    }
+
+    // Load video sessions (merge JSON + localStorage)
+    const videosStr = localStorage.getItem('tunedu_videos');
+    if (videosStr) {
+      const storedVideos = JSON.parse(videosStr);
+      this.videoSessions.set([...videoSessionsData as VideoSession[], ...storedVideos]);
+    }
+
+    // Load exercises (merge JSON + localStorage)
+    const exercisesStr = localStorage.getItem('tunedu_exercises');
+    if (exercisesStr) {
+      const storedExercises = JSON.parse(exercisesStr);
+      this.exercises.set([...exercisesData as Exercise[], ...storedExercises]);
+    }
+
+    // Load comments
     const commentsStr = localStorage.getItem('tunedu_comments');
-    const votesStr = localStorage.getItem('tunedu_votes');
-    
     if (commentsStr) {
       this.comments.set(JSON.parse(commentsStr));
     }
+    
+    // Load votes
+    const votesStr = localStorage.getItem('tunedu_votes');
     if (votesStr) {
       this.votes.set(JSON.parse(votesStr));
     }
+  }
+
+  private saveSubjectsToLocalStorage(): void {
+    const jsonIds = (subjectsData as Subject[]).map(s => s.id);
+    const newSubjects = this.subjects().filter(s => !jsonIds.includes(s.id));
+    localStorage.setItem('tunedu_subjects', JSON.stringify(newSubjects));
+  }
+
+  private saveLessonsToLocalStorage(): void {
+    const jsonIds = (lessonsData as Lesson[]).map(l => l.id);
+    const newLessons = this.lessons().filter(l => !jsonIds.includes(l.id));
+    localStorage.setItem('tunedu_lessons', JSON.stringify(newLessons));
+  }
+
+  private saveVideosToLocalStorage(): void {
+    const jsonIds = (videoSessionsData as VideoSession[]).map(v => v.id);
+    const newVideos = this.videoSessions().filter(v => !jsonIds.includes(v.id));
+    localStorage.setItem('tunedu_videos', JSON.stringify(newVideos));
+  }
+
+  private saveExercisesToLocalStorage(): void {
+    const jsonIds = (exercisesData as Exercise[]).map(e => e.id);
+    const newExercises = this.exercises().filter(e => !jsonIds.includes(e.id));
+    localStorage.setItem('tunedu_exercises', JSON.stringify(newExercises));
   }
 
   // Subject CRUD
@@ -58,6 +112,7 @@ export class DataService {
       id: Math.max(...this.subjects().map(s => s.id), 0) + 1
     };
     this.subjects.update(subjects => [...subjects, newSubject]);
+    this.saveSubjectsToLocalStorage();
     return newSubject;
   }
 
@@ -65,10 +120,12 @@ export class DataService {
     this.subjects.update(subjects =>
       subjects.map(s => s.id === id ? { ...s, ...updates } : s)
     );
+    this.saveSubjectsToLocalStorage();
   }
 
   deleteSubject(id: number): void {
     this.subjects.update(subjects => subjects.filter(s => s.id !== id));
+    this.saveSubjectsToLocalStorage();
   }
 
   // Lesson CRUD
@@ -94,6 +151,7 @@ export class DataService {
       id: Math.max(...this.lessons().map(l => l.id), 0) + 1
     };
     this.lessons.update(lessons => [...lessons, newLesson]);
+    this.saveLessonsToLocalStorage();
     return newLesson;
   }
 
@@ -101,10 +159,12 @@ export class DataService {
     this.lessons.update(lessons =>
       lessons.map(l => l.id === id ? { ...l, ...updates } : l)
     );
+    this.saveLessonsToLocalStorage();
   }
 
   deleteLesson(id: number): void {
     this.lessons.update(lessons => lessons.filter(l => l.id !== id));
+    this.saveLessonsToLocalStorage();
   }
 
   // Class Years
@@ -135,7 +195,13 @@ export class DataService {
       id: Math.max(...this.videoSessions().map(vs => vs.id), 0) + 1
     };
     this.videoSessions.update(sessions => [...sessions, newSession]);
+    this.saveVideosToLocalStorage();
     return newSession;
+  }
+
+  deleteVideoSession(id: number): void {
+    this.videoSessions.update(sessions => sessions.filter(s => s.id !== id));
+    this.saveVideosToLocalStorage();
   }
 
   // Exercises
@@ -149,7 +215,13 @@ export class DataService {
       id: Math.max(...this.exercises().map(e => e.id), 0) + 1
     };
     this.exercises.update(exercises => [...exercises, newExercise]);
+    this.saveExercisesToLocalStorage();
     return newExercise;
+  }
+
+  deleteExercise(id: number): void {
+    this.exercises.update(exercises => exercises.filter(e => e.id !== id));
+    this.saveExercisesToLocalStorage();
   }
 
   // Comments

@@ -24,6 +24,11 @@ export const routes: Routes = [
     path: 'profile',
     loadComponent: () => import('./features/profile/profile').then(m => m.Profile),
     canActivate: [authGuard]
+  },
+  {
+    path: 'admin',
+    loadComponent: () => import('./features/admin/admin-dashboard/admin-dashboard').then(m => m.AdminDashboard),
+    canActivate: [authGuard, adminGuard]
   },  // Browse hierarchy
   {
     path: 'browse',
@@ -48,36 +53,36 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
-    path: 'lessons/:slug',
-    loadComponent: () => import('./features/lessons/lesson-detail/lesson-detail').then(m => m.LessonDetail),
-    canActivate: [authGuard]
-  },
-  {
     path: 'lessons/new',
     loadComponent: () => import('./features/lessons/lesson-form/lesson-form').then(m => m.LessonForm),
     canActivate: [authGuard, adminGuard]
   },
   {
-    path: 'lessons/:id/edit',
+    path: 'lessons/:slug/edit',
     loadComponent: () => import('./features/lessons/lesson-form/lesson-form').then(m => m.LessonForm),
     canActivate: [authGuard, adminGuard]
   },
-  
-  // Subjects
   {
-    path: 'subjects/:slug',
-    loadComponent: () => import('./features/subjects/subject-detail/subject-detail').then(m => m.SubjectDetail),
+    path: 'lessons/:slug',
+    loadComponent: () => import('./features/lessons/lesson-detail/lesson-detail').then(m => m.LessonDetail),
     canActivate: [authGuard]
   },
+  
+  // Subjects
   {
     path: 'subjects/new',
     loadComponent: () => import('./features/subjects/subject-form/subject-form').then(m => m.SubjectForm),
     canActivate: [authGuard, adminGuard]
   },
   {
-    path: 'subjects/:id/edit',
+    path: 'subjects/:slug/edit',
     loadComponent: () => import('./features/subjects/subject-form/subject-form').then(m => m.SubjectForm),
     canActivate: [authGuard, adminGuard]
+  },
+  {
+    path: 'subjects/:slug',
+    loadComponent: () => import('./features/subjects/subject-detail/subject-detail').then(m => m.SubjectDetail),
+    canActivate: [authGuard]
   },
   
   { path: '**', redirectTo: '/auth/login' }

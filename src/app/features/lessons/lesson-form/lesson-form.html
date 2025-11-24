@@ -64,6 +64,26 @@
           }
         </div>
 
+        <!-- Class Year -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Année scolaire <span class="text-red-500">*</span>
+          </label>
+          <select 
+            formControlName="classYearId"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="classYearId.invalid && classYearId.touched">
+            <option [ngValue]="null">Sélectionnez une année</option>
+            @for (year of classYears(); track year.id) {
+              <option [ngValue]="year.id">{{ year.name }} ({{ year.level }})</option>
+            }
+          </select>
+          @if (classYearId.invalid && classYearId.touched) {
+            <p class="text-red-500 text-sm mt-2">Veuillez sélectionner une année</p>
+          }
+          <p class="text-gray-500 text-xs mt-2">⚠️ Sélectionnez l'année d'abord pour filtrer les matières</p>
+        </div>
+
         <!-- Subject -->
         <div class="mb-6">
           <label class="block text-sm font-semibold text-gray-700 mb-2">
@@ -71,15 +91,24 @@
           </label>
           <select 
             formControlName="subjectId"
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
             [class.border-red-500]="subjectId.invalid && subjectId.touched">
-            <option [ngValue]="null">Sélectionnez une matière</option>
-            @for (subject of subjects(); track subject.id) {
+            <option [ngValue]="null">
+              @if (!classYearId.value) {
+                Sélectionnez d'abord une année
+              } @else {
+                Sélectionnez une matière
+              }
+            </option>
+            @for (subject of filteredSubjects(); track subject.id) {
               <option [ngValue]="subject.id">{{ subject.name }}</option>
             }
           </select>
           @if (subjectId.invalid && subjectId.touched) {
             <p class="text-red-500 text-sm mt-2">Veuillez sélectionner une matière</p>
+          }
+          @if (classYearId.value && filteredSubjects().length === 0) {
+            <p class="text-orange-500 text-sm mt-2">⚠️ Aucune matière disponible pour cette année</p>
           }
         </div>
 
@@ -100,6 +129,121 @@
           <p class="text-gray-500 text-sm mt-2">Les leçons seront affichées dans cet ordre</p>
         </div>
 
+        <!-- Existing Videos (Edit Mode) -->
+        @if (isEditMode() && existingVideos().length > 0) {
+          <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">📹 Vidéos existantes</h3>
+            <div class="space-y-2">
+              @for (video of existingVideos(); track video.id) {
+                <div class="flex items-center justify-between bg-white p-3 rounded border border-gray-200">
+                  <div class="flex-1">
+                    <p class="font-semibold text-gray-800">{{ video.title }}</p>
+                    <p class="text-xs text-gray-500">{{ video.url }}</p>
+                  </div>
+                  <button 
+                    type="button"
+                    (click)="deleteVideo(video.id)"
+                    class="ml-3 px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-sm rounded">
+                    🗑️ Supprimer
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Video Section (Optional) -->
+        <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">📹 Ajouter une vidéo (optionnel)</h3>
+          
+          <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Titre de la vidéo
+            </label>
+            <input 
+              type="text" 
+              formControlName="videoTitle"
+              placeholder="Ex: Introduction à la leçon"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              URL de la vidéo (YouTube)
+            </label>
+            <input 
+              type="url" 
+              formControlName="videoUrl"
+              placeholder="https://www.youtube.com/watch?v=..."
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <p class="text-gray-500 text-xs mt-2">Collez le lien YouTube de la vidéo</p>
+          </div>
+        </div>
+
+        <!-- Existing Exercises (Edit Mode) -->
+        @if (isEditMode() && existingExercises().length > 0) {
+          <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">✏️ Exercices existants</h3>
+            <div class="space-y-2">
+              @for (exercise of existingExercises(); track exercise.id) {
+                <div class="flex items-center justify-between bg-white p-3 rounded border border-gray-200">
+                  <div class="flex-1">
+                    <p class="font-semibold text-gray-800">{{ exercise.title }}</p>
+                    <p class="text-xs text-gray-500">Difficulté: {{ exercise.difficulty }}</p>
+                  </div>
+                  <button 
+                    type="button"
+                    (click)="deleteExercise(exercise.id)"
+                    class="ml-3 px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-sm rounded">
+                    🗑️ Supprimer
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Exercise Section (Optional) -->
+        <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">✏️ Ajouter un exercice PDF (optionnel)</h3>
+          
+          <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Titre de l'exercice
+            </label>
+            <input 
+              type="text" 
+              formControlName="exerciseTitle"
+              placeholder="Ex: Exercices d'application"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              URL du PDF
+            </label>
+            <input 
+              type="url" 
+              formControlName="exercisePdfUrl"
+              placeholder="https://example.com/exercise.pdf"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <p class="text-gray-500 text-xs mt-2">Lien vers le fichier PDF de l'exercice</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Difficulté
+            </label>
+            <select 
+              formControlName="exerciseDifficulty"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="EASY">Facile</option>
+              <option value="MEDIUM">Moyen</option>
+              <option value="HARD">Difficile</option>
+            </select>
+          </div>
+        </div>
+
         <!-- Submit Error -->
         @if (submitError()) {
           <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
@@ -111,7 +255,7 @@
         <div class="flex gap-3">
           <button 
             type="submit"
-            [disabled]="lessonForm.invalid"
+            [disabled]="!isEditMode() && lessonForm.invalid"
             class="btn-primary flex-1 disabled:opacity-50 disabled:cursor-not-allowed">
             @if (isEditMode()) {
               ✔ Enregistrer les modifications

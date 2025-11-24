@@ -30,10 +30,19 @@ export class LessonList {
   // Data
   allLessons = this.dataService.lessons;
   subjects = this.dataService.subjects;
+  
+  // Get subject display name with year
+  getSubjectDisplayName(subjectId: number): string {
+    const subject = this.subjects().find(s => s.id === subjectId);
+    if (!subject) return 'Inconnue';
+    const classYear = this.dataService.classYears().find(y => y.id === subject.classYearId);
+    return classYear ? `${subject.name} (${classYear.name})` : subject.name;
+  }
 
   // Filtered and sorted lessons
   filteredLessons = computed(() => {
     let lessons = this.allLessons();
+    console.log('All lessons:', lessons);
 
     // Filter by search query
     const query = this.searchQuery().toLowerCase().trim();
@@ -46,9 +55,14 @@ export class LessonList {
 
     // Filter by subject
     const subjectId = this.selectedSubjectId();
+    console.log('Selected subject ID:', subjectId);
     if (subjectId) {
-      lessons = lessons.filter(lesson => lesson.subjectId === subjectId);
+      lessons = lessons.filter(lesson => {
+        console.log(`Lesson "${lesson.title}" has subjectId:`, lesson.subjectId, 'comparing with:', subjectId, 'match:', lesson.subjectId === subjectId);
+        return lesson.subjectId === subjectId;
+      });
     }
+    console.log('Filtered lessons:', lessons);
 
     // Sort by score
     const order = this.sortOrder();
@@ -80,9 +94,12 @@ export class LessonList {
   // Get class year info for a lesson
   getClassYearInfo(subjectId: number): string {
     const subject = this.subjects().find(s => s.id === subjectId);
+    console.log('Looking for subject with ID:', subjectId);
+    console.log('Found subject:', subject);
     if (!subject) return '';
     
     const classYear = this.dataService.classYears().find(y => y.id === subject.classYearId);
+    console.log('Found class year:', classYear);
     return classYear ? classYear.name : '';
   }
 
