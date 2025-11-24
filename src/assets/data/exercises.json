@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "lessonId": 1,
+    "title": "Exercices sur les logarithmes - Niveau 1",
+    "difficulty": "EASY",
+    "filePath": "/assets/exercises/logarithmes-easy.pdf",
+    "order": 1
+  },
+  {
+    "id": 2,
+    "lessonId": 1,
+    "title": "Exercices sur les logarithmes - Niveau 2",
+    "difficulty": "MEDIUM",
+    "filePath": "/assets/exercises/logarithmes-medium.pdf",
+    "order": 2
+  },
+  {
+    "id": 3,
+    "lessonId": 1,
+    "title": "Exercices sur les logarithmes - Niveau 3",
+    "difficulty": "HARD",
+    "filePath": "/assets/exercises/logarithmes-hard.pdf",
+    "order": 3
+  },
+  {
+    "id": 4,
+    "lessonId": 2,
+    "title": "Pratique: Fonctions exponentielles",
+    "difficulty": "EASY",
+    "filePath": "/assets/exercises/expo-easy.pdf",
+    "order": 1
+  },
+  {
+    "id": 5,
+    "lessonId": 2,
+    "title": "Problèmes exponentiels avancés",
+    "difficulty": "HARD",
+    "filePath": "/assets/exercises/expo-hard.pdf",
+    "order": 2
+  },
+  {
+    "id": 6,
+    "lessonId": 3,
+    "title": "Suites numériques - Exercices basiques",
+    "difficulty": "EASY",
+    "filePath": "/assets/exercises/suites-easy.pdf",
+    "order": 1
+  },
+  {
+    "id": 7,
+    "lessonId": 5,
+    "title": "Problèmes de mécanique",
+    "difficulty": "MEDIUM",
+    "filePath": "/assets/exercises/mecanique-medium.pdf",
+    "order": 1
+  },
+  {
+    "id": 8,
+    "lessonId": 10,
+    "title": "QCM Génétique",
+    "difficulty": "EASY",
+    "filePath": "/assets/exercises/genetique-qcm.pdf",
+    "order": 1
+  }
+]

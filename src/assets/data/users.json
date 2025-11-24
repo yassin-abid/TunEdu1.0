@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "email": "student@tunedu.tn",
+    "password": "password123",
+    "firstName": "Ahmed",
+    "lastName": "Ben Ali",
+    "role": "STUDENT",
+    "avatarUrl": "https://ui-avatars.com/api/?name=Ahmed+Ben+Ali",
+    "dateJoined": "2024-01-15"
+  },
+  {
+    "id": 2,
+    "email": "teacher@tunedu.tn",
+    "password": "teacher123",
+    "firstName": "Fatma",
+    "lastName": "Trabelsi",
+    "role": "TEACHER",
+    "avatarUrl": "https://ui-avatars.com/api/?name=Fatma+Trabelsi",
+    "dateJoined": "2023-09-01"
+  },
+  {
+    "id": 3,
+    "email": "admin@tunedu.tn",
+    "password": "admin123",
+    "firstName": "Mohamed",
+    "lastName": "Jebali",
+    "role": "ADMIN",
+    "avatarUrl": "https://ui-avatars.com/api/?name=Mohamed+Jebali",
+    "dateJoined": "2023-06-01"
+  },
+  {
+    "id": 4,
+    "email": "leila@tunedu.tn",
+    "password": "student123",
+    "firstName": "Leila",
+    "lastName": "Mansouri",
+    "role": "STUDENT",
+    "avatarUrl": "https://ui-avatars.com/api/?name=Leila+Mansouri",
+    "dateJoined": "2024-02-20"
+  }
+]

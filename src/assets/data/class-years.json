@@ -1,0 +1,15 @@
+[
+  {"id": 1, "name": "1ère année primaire", "level": "PRIMAIRE", "slug": "1ere-primaire", "order": 1},
+  {"id": 2, "name": "2ème année primaire", "level": "PRIMAIRE", "slug": "2eme-primaire", "order": 2},
+  {"id": 3, "name": "3ème année primaire", "level": "PRIMAIRE", "slug": "3eme-primaire", "order": 3},
+  {"id": 4, "name": "4ème année primaire", "level": "PRIMAIRE", "slug": "4eme-primaire", "order": 4},
+  {"id": 5, "name": "5ème année primaire", "level": "PRIMAIRE", "slug": "5eme-primaire", "order": 5},
+  {"id": 6, "name": "6ème année primaire", "level": "PRIMAIRE", "slug": "6eme-primaire", "order": 6},
+  {"id": 7, "name": "7ème année", "level": "COLLEGE", "slug": "7eme", "order": 7},
+  {"id": 8, "name": "8ème année", "level": "COLLEGE", "slug": "8eme", "order": 8},
+  {"id": 9, "name": "9ème année", "level": "COLLEGE", "slug": "9eme", "order": 9},
+  {"id": 10, "name": "1ère année secondaire", "level": "LYCEE", "slug": "1ere-secondaire", "order": 10},
+  {"id": 11, "name": "2ème année secondaire", "level": "LYCEE", "slug": "2eme-secondaire", "order": 11},
+  {"id": 12, "name": "3ème année secondaire", "level": "LYCEE", "slug": "3eme-secondaire", "order": 12},
+  {"id": 13, "name": "Baccalauréat", "level": "LYCEE", "slug": "bac", "order": 13}
+]

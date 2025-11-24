@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "title": "Les fonctions logarithmiques",
+    "summary": "Introduction aux fonctions logarithmiques, leurs propriétés et applications",
+    "subjectId": 1,
+    "score": 45,
+    "order": 1,
+    "slug": "fonctions-logarithmiques"
+  },
+  {
+    "id": 2,
+    "title": "Les fonctions exponentielles",
+    "summary": "Étude des fonctions exponentielles et leurs caractéristiques",
+    "subjectId": 1,
+    "score": 38,
+    "order": 2,
+    "slug": "fonctions-exponentielles"
+  },
+  {
+    "id": 3,
+    "title": "Les suites numériques",
+    "summary": "Introduction aux suites arithmétiques et géométriques",
+    "subjectId": 1,
+    "score": 52,
+    "order": 3,
+    "slug": "suites-numeriques"
+  },
+  {
+    "id": 4,
+    "title": "Les limites",
+    "summary": "Calcul des limites de fonctions",
+    "subjectId": 1,
+    "score": 30,
+    "order": 4,
+    "slug": "les-limites"
+  },
+  {
+    "id": 5,
+    "title": "La mécanique",
+    "summary": "Les lois de Newton et leurs applications",
+    "subjectId": 2,
+    "score": 41,
+    "order": 1,
+    "slug": "la-mecanique"
+  },
+  {
+    "id": 6,
+    "title": "L'électricité",
+    "summary": "Circuits électriques et loi d'Ohm",
+    "subjectId": 2,
+    "score": 35,
+    "order": 2,
+    "slug": "electricite"
+  },
+  {
+    "id": 7,
+    "title": "Les réactions chimiques",
+    "summary": "Équations chimiques et stœchiométrie",
+    "subjectId": 2,
+    "score": 28,
+    "order": 3,
+    "slug": "reactions-chimiques"
+  },
+  {
+    "id": 8,
+    "title": "Le romantisme",
+    "summary": "Le mouvement romantique dans la littérature française",
+    "subjectId": 3,
+    "score": 22,
+    "order": 1,
+    "slug": "le-romantisme"
+  },
+  {
+    "id": 9,
+    "title": "La grammaire française",
+    "summary": "Les temps du passé: passé composé, imparfait, plus-que-parfait",
+    "subjectId": 3,
+    "score": 19,
+    "order": 2,
+    "slug": "grammaire-francaise"
+  },
+  {
+    "id": 10,
+    "title": "La génétique",
+    "summary": "Introduction à la génétique et l'hérédité",
+    "subjectId": 4,
+    "score": 33,
+    "order": 1,
+    "slug": "la-genetique"
+  },
+  {
+    "id": 11,
+    "title": "L'évolution",
+    "summary": "La théorie de l'évolution et la sélection naturelle",
+    "subjectId": 4,
+    "score": 27,
+    "order": 2,
+    "slug": "evolution"
+  },
+  {
+    "id": 12,
+    "title": "La conscience",
+    "summary": "Qu'est-ce que la conscience? Philosophie de l'esprit",
+    "subjectId": 5,
+    "score": 15,
+    "order": 1,
+    "slug": "la-conscience"
+  },
+  {
+    "id": 13,
+    "title": "La liberté",
+    "summary": "Le concept de liberté dans la pensée philosophique",
+    "subjectId": 5,
+    "score": 18,
+    "order": 2,
+    "slug": "la-liberte"
+  },
+  {
+    "id": 14,
+    "title": "النحو والصرف",
+    "summary": "قواعد اللغة العربية: الإعراب والبناء",
+    "subjectId": 6,
+    "score": 25,
+    "order": 1,
+    "slug": "nahw-sarf"
+  },
+  {
+    "id": 15,
+    "title": "الشعر العربي",
+    "summary": "دراسة الشعر العربي الكلاسيكي",
+    "subjectId": 6,
+    "score": 20,
+    "order": 2,
+    "slug": "poetry"
+  }
+]

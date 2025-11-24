@@ -1,0 +1,34 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-5xl mx-auto">
+    <!-- Breadcrumb -->
+    <div class="mb-4">
+      <a routerLink="/browse" class="text-primary hover:text-primary-dark font-semibold text-sm">
+        ← Retour aux niveaux
+      </a>
+    </div>
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">📚 {{ levelLabel() }}</h1>
+      <p class="text-gray-600">Sélectionnez votre année scolaire</p>
+    </div>
+
+    <!-- Years Grid -->
+    @if (years().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (year of years(); track year.id) {
+          <a 
+            [routerLink]="['/browse', level()?.toLowerCase(), year.slug]"
+            class="card bg-white p-6 hover:shadow-lg transition-all">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">{{ year.name }}</h3>
+            <span class="text-primary font-semibold text-sm">Voir les matières →</span>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="card bg-white p-12 text-center">
+        <p class="text-gray-500">Aucune année disponible pour ce niveau</p>
+      </div>
+    }
+  </div>
+</div>

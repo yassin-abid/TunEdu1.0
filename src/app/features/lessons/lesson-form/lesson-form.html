@@ -1,0 +1,131 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <div class="mb-6">
+      <a routerLink="/lessons" class="text-primary hover:text-primary-dark font-semibold text-sm mb-2 inline-block">
+        ← Retour aux leçons
+      </a>
+      <h1 class="text-3xl font-bold text-gray-800">
+        @if (isEditMode()) {
+          ✏️ Modifier la leçon
+        } @else {
+          ➕ Nouvelle leçon
+        }
+      </h1>
+    </div>
+
+    <!-- Form -->
+    <div class="card bg-white p-8">
+      <form [formGroup]="lessonForm" (ngSubmit)="onSubmit()">
+        <!-- Title -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Titre <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            formControlName="title"
+            placeholder="Ex: Introduction aux fractions"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="title.invalid && title.touched">
+          @if (title.invalid && title.touched) {
+            <div class="mt-2">
+              @if (title.errors?.['required']) {
+                <p class="text-red-500 text-sm">Le titre est requis</p>
+              }
+              @if (title.errors?.['minlength']) {
+                <p class="text-red-500 text-sm">Le titre doit contenir au moins 3 caractères</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Summary -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Résumé <span class="text-red-500">*</span>
+          </label>
+          <textarea 
+            formControlName="summary"
+            rows="4"
+            placeholder="Décrivez le contenu de cette leçon..."
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="summary.invalid && summary.touched">
+          </textarea>
+          @if (summary.invalid && summary.touched) {
+            <div class="mt-2">
+              @if (summary.errors?.['required']) {
+                <p class="text-red-500 text-sm">Le résumé est requis</p>
+              }
+              @if (summary.errors?.['minlength']) {
+                <p class="text-red-500 text-sm">Le résumé doit contenir au moins 10 caractères</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Subject -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Matière <span class="text-red-500">*</span>
+          </label>
+          <select 
+            formControlName="subjectId"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="subjectId.invalid && subjectId.touched">
+            <option [ngValue]="null">Sélectionnez une matière</option>
+            @for (subject of subjects(); track subject.id) {
+              <option [ngValue]="subject.id">{{ subject.name }}</option>
+            }
+          </select>
+          @if (subjectId.invalid && subjectId.touched) {
+            <p class="text-red-500 text-sm mt-2">Veuillez sélectionner une matière</p>
+          }
+        </div>
+
+        <!-- Order -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Ordre d'affichage <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="number" 
+            formControlName="order"
+            min="1"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="order.invalid && order.touched">
+          @if (order.invalid && order.touched) {
+            <p class="text-red-500 text-sm mt-2">L'ordre doit être au moins 1</p>
+          }
+          <p class="text-gray-500 text-sm mt-2">Les leçons seront affichées dans cet ordre</p>
+        </div>
+
+        <!-- Submit Error -->
+        @if (submitError()) {
+          <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+            <p class="text-red-600 text-sm">{{ submitError() }}</p>
+          </div>
+        }
+
+        <!-- Actions -->
+        <div class="flex gap-3">
+          <button 
+            type="submit"
+            [disabled]="lessonForm.invalid"
+            class="btn-primary flex-1 disabled:opacity-50 disabled:cursor-not-allowed">
+            @if (isEditMode()) {
+              ✔ Enregistrer les modifications
+            } @else {
+              ➕ Créer la leçon
+            }
+          </button>
+          <a 
+            routerLink="/lessons"
+            class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg transition-colors text-center">
+            Annuler
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

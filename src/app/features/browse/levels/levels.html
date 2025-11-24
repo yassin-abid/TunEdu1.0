@@ -1,0 +1,29 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-5xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8 text-center">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">🎓 Parcourir par niveau</h1>
+      <p class="text-gray-600">Sélectionnez votre niveau scolaire</p>
+    </div>
+
+    <!-- Level Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      @for (level of levels; track level.value) {
+        <a 
+          [routerLink]="['/browse', level.value.toLowerCase()]"
+          class="card bg-white p-8 hover:shadow-2xl transition-all transform hover:-translate-y-1">
+          <div class="text-center">
+            <div [class]="level.color + ' w-20 h-20 rounded-full flex items-center justify-center text-4xl mx-auto mb-4'">
+              {{ level.icon }}
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">{{ level.label }}</h2>
+            <p class="text-gray-600">{{ level.description }}</p>
+            <div class="mt-6">
+              <span class="text-primary font-semibold">Explorer →</span>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</div>

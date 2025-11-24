@@ -1,0 +1,142 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800">Toutes les leçons</h1>
+        <p class="text-gray-600 mt-1">{{ filteredLessons().length }} leçon(s) trouvée(s)</p>
+      </div>
+      @if (isAdmin()) {
+        <a routerLink="/lessons/new" class="btn-primary">
+          + Nouvelle leçon
+        </a>
+      }
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="card bg-white p-6 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <!-- Search -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Rechercher</label>
+          <input 
+            type="text" 
+            [(ngModel)]="searchQuery"
+            (ngModelChange)="currentPage.set(1)"
+            placeholder="Titre ou description..."
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+        </div>
+
+        <!-- Subject Filter -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Matière</label>
+          <select 
+            [(ngModel)]="selectedSubjectId"
+            (ngModelChange)="currentPage.set(1)"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <option [ngValue]="null">Toutes les matières</option>
+            @for (subject of subjects(); track subject.id) {
+              <option [ngValue]="subject.id">{{ subject.name }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Sort -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Trier par score</label>
+          <button 
+            (click)="toggleSort()"
+            class="w-full px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+            @if (sortOrder() === 'desc') {
+              <span>⬇️ Décroissant</span>
+            } @else {
+              <span>⬆️ Croissant</span>
+            }
+          </button>
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      @if (searchQuery() || selectedSubjectId()) {
+        <button 
+          (click)="resetFilters()"
+          class="mt-4 text-primary hover:text-primary-dark font-semibold text-sm">
+          ❌ Réinitialiser les filtres
+        </button>
+      }
+    </div>
+
+    <!-- Lessons Grid -->
+    @if (paginatedLessons().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        @for (lesson of paginatedLessons(); track lesson.id) {
+          <div class="card bg-white p-6 hover:shadow-xl transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-lg font-bold text-gray-800 flex-1">{{ lesson.title }}</h3>
+              <div class="flex items-center gap-1 ml-2">
+                <span class="text-yellow-500">⭐</span>
+                <span class="font-semibold text-gray-700">{{ lesson.score.toFixed(1) }}</span>
+              </div>
+            </div>
+            
+            <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ lesson.summary }}</p>
+            
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-gray-600 bg-blue-100 px-3 py-1 rounded-full font-semibold">
+                  🎓 {{ getClassYearInfo(lesson.subjectId) }}
+                </span>
+                <span class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                  📚 {{ getSubjectName(lesson.subjectId) }}
+                </span>
+              </div>
+              <a [routerLink]="['/lessons', lesson.slug]" 
+                 class="text-primary hover:text-primary-dark font-semibold text-sm">
+                Voir détails →
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+        <div class="flex justify-center items-center gap-2">
+          <button 
+            (click)="previousPage()"
+            [disabled]="currentPage() === 1"
+            class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed font-semibold">
+            ← Précédent
+          </button>
+          
+          @for (page of [].constructor(totalPages()); track $index) {
+            <button 
+              (click)="goToPage($index + 1)"
+              [class]="currentPage() === $index + 1 ? 'px-4 py-2 bg-primary text-white rounded-lg font-semibold' : 'px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 font-semibold'">
+              {{ $index + 1 }}
+            </button>
+          }
+          
+          <button 
+            (click)="nextPage()"
+            [disabled]="currentPage() === totalPages()"
+            class="px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed font-semibold">
+            Suivant →
+          </button>
+        </div>
+      }
+    } @else {
+      <!-- Empty State -->
+      <div class="card bg-white p-12 text-center">
+        <div class="text-6xl mb-4">📚</div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Aucune leçon trouvée</h3>
+        <p class="text-gray-600 mb-6">Essayez de modifier vos filtres de recherche</p>
+        @if (searchQuery() || selectedSubjectId()) {
+          <button (click)="resetFilters()" class="btn-primary">
+            Réinitialiser les filtres
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>
