@@ -1,0 +1,64 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Panneau d'Administration</h1>
+      <p class="text-gray-600">Gérez tous les aspects de la plateforme TunEdu</p>
+    </div>
+
+    <!-- Admin Sections Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (section of sections; track section.title) {
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+          <!-- Section Header -->
+          <div class="flex items-start space-x-3 mb-4">
+            <span class="text-4xl">{{ section.icon }}</span>
+            <div class="flex-1">
+              <h2 class="text-xl font-semibold text-gray-900 mb-1">
+                {{ section.title }}
+              </h2>
+              <p class="text-sm text-gray-600">{{ section.description }}</p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="space-y-2">
+            @for (action of section.actions; track action.label) {
+              <a [routerLink]="action.route" 
+                 [class]="'block text-center px-4 py-2 rounded-lg text-white font-semibold transition-colors ' + getColorClasses(action.color)">
+                {{ action.label }}
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Quick Stats (Optional) -->
+    <div class="mt-8 bg-white rounded-lg shadow-md p-6">
+      <h2 class="text-xl font-semibold text-gray-900 mb-4">Accès rapide</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a routerLink="/lessons" 
+           class="text-center p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+          <div class="text-3xl mb-2">📚</div>
+          <div class="text-sm font-semibold text-gray-700">Toutes les leçons</div>
+        </a>
+        <a routerLink="/browse" 
+           class="text-center p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+          <div class="text-3xl mb-2">🗂️</div>
+          <div class="text-sm font-semibold text-gray-700">Parcourir</div>
+        </a>
+        <a routerLink="/dashboard" 
+           class="text-center p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+          <div class="text-3xl mb-2">📊</div>
+          <div class="text-sm font-semibold text-gray-700">Statistiques</div>
+        </a>
+        <a routerLink="/profile" 
+           class="text-center p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
+          <div class="text-3xl mb-2">👤</div>
+          <div class="text-sm font-semibold text-gray-700">Mon profil</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

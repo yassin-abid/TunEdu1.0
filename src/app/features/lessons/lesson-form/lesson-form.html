@@ -1,0 +1,275 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <div class="mb-6">
+      <a routerLink="/lessons" class="text-primary hover:text-primary-dark font-semibold text-sm mb-2 inline-block">
+        ← Retour aux leçons
+      </a>
+      <h1 class="text-3xl font-bold text-gray-800">
+        @if (isEditMode()) {
+          ✏️ Modifier la leçon
+        } @else {
+          ➕ Nouvelle leçon
+        }
+      </h1>
+    </div>
+
+    <!-- Form -->
+    <div class="card bg-white p-8">
+      <form [formGroup]="lessonForm" (ngSubmit)="onSubmit()">
+        <!-- Title -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Titre <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            formControlName="title"
+            placeholder="Ex: Introduction aux fractions"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="title.invalid && title.touched">
+          @if (title.invalid && title.touched) {
+            <div class="mt-2">
+              @if (title.errors?.['required']) {
+                <p class="text-red-500 text-sm">Le titre est requis</p>
+              }
+              @if (title.errors?.['minlength']) {
+                <p class="text-red-500 text-sm">Le titre doit contenir au moins 3 caractères</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Summary -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Résumé <span class="text-red-500">*</span>
+          </label>
+          <textarea 
+            formControlName="summary"
+            rows="4"
+            placeholder="Décrivez le contenu de cette leçon..."
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="summary.invalid && summary.touched">
+          </textarea>
+          @if (summary.invalid && summary.touched) {
+            <div class="mt-2">
+              @if (summary.errors?.['required']) {
+                <p class="text-red-500 text-sm">Le résumé est requis</p>
+              }
+              @if (summary.errors?.['minlength']) {
+                <p class="text-red-500 text-sm">Le résumé doit contenir au moins 10 caractères</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Class Year -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Année scolaire <span class="text-red-500">*</span>
+          </label>
+          <select 
+            formControlName="classYearId"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="classYearId.invalid && classYearId.touched">
+            <option [ngValue]="null">Sélectionnez une année</option>
+            @for (year of classYears(); track year.id) {
+              <option [ngValue]="year.id">{{ year.name }} ({{ year.level }})</option>
+            }
+          </select>
+          @if (classYearId.invalid && classYearId.touched) {
+            <p class="text-red-500 text-sm mt-2">Veuillez sélectionner une année</p>
+          }
+          <p class="text-gray-500 text-xs mt-2">⚠️ Sélectionnez l'année d'abord pour filtrer les matières</p>
+        </div>
+
+        <!-- Subject -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Matière <span class="text-red-500">*</span>
+          </label>
+          <select 
+            formControlName="subjectId"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+            [class.border-red-500]="subjectId.invalid && subjectId.touched">
+            <option [ngValue]="null">
+              @if (!classYearId.value) {
+                Sélectionnez d'abord une année
+              } @else {
+                Sélectionnez une matière
+              }
+            </option>
+            @for (subject of filteredSubjects(); track subject.id) {
+              <option [ngValue]="subject.id">{{ subject.name }}</option>
+            }
+          </select>
+          @if (subjectId.invalid && subjectId.touched) {
+            <p class="text-red-500 text-sm mt-2">Veuillez sélectionner une matière</p>
+          }
+          @if (classYearId.value && filteredSubjects().length === 0) {
+            <p class="text-orange-500 text-sm mt-2">⚠️ Aucune matière disponible pour cette année</p>
+          }
+        </div>
+
+        <!-- Order -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Ordre d'affichage <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="number" 
+            formControlName="order"
+            min="1"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            [class.border-red-500]="order.invalid && order.touched">
+          @if (order.invalid && order.touched) {
+            <p class="text-red-500 text-sm mt-2">L'ordre doit être au moins 1</p>
+          }
+          <p class="text-gray-500 text-sm mt-2">Les leçons seront affichées dans cet ordre</p>
+        </div>
+
+        <!-- Existing Videos (Edit Mode) -->
+        @if (isEditMode() && existingVideos().length > 0) {
+          <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">📹 Vidéos existantes</h3>
+            <div class="space-y-2">
+              @for (video of existingVideos(); track video.id) {
+                <div class="flex items-center justify-between bg-white p-3 rounded border border-gray-200">
+                  <div class="flex-1">
+                    <p class="font-semibold text-gray-800">{{ video.title }}</p>
+                    <p class="text-xs text-gray-500">{{ video.url }}</p>
+                  </div>
+                  <button 
+                    type="button"
+                    (click)="deleteVideo(video.id)"
+                    class="ml-3 px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-sm rounded">
+                    🗑️ Supprimer
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Video Section (Optional) -->
+        <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">📹 Ajouter une vidéo (optionnel)</h3>
+          
+          <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Titre de la vidéo
+            </label>
+            <input 
+              type="text" 
+              formControlName="videoTitle"
+              placeholder="Ex: Introduction à la leçon"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              URL de la vidéo (YouTube)
+            </label>
+            <input 
+              type="url" 
+              formControlName="videoUrl"
+              placeholder="https://www.youtube.com/watch?v=..."
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <p class="text-gray-500 text-xs mt-2">Collez le lien YouTube de la vidéo</p>
+          </div>
+        </div>
+
+        <!-- Existing Exercises (Edit Mode) -->
+        @if (isEditMode() && existingExercises().length > 0) {
+          <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">✏️ Exercices existants</h3>
+            <div class="space-y-2">
+              @for (exercise of existingExercises(); track exercise.id) {
+                <div class="flex items-center justify-between bg-white p-3 rounded border border-gray-200">
+                  <div class="flex-1">
+                    <p class="font-semibold text-gray-800">{{ exercise.title }}</p>
+                    <p class="text-xs text-gray-500">Difficulté: {{ exercise.difficulty }}</p>
+                  </div>
+                  <button 
+                    type="button"
+                    (click)="deleteExercise(exercise.id)"
+                    class="ml-3 px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-sm rounded">
+                    🗑️ Supprimer
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Exercise Section (Optional) -->
+        <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">✏️ Ajouter un exercice PDF (optionnel)</h3>
+          
+          <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Titre de l'exercice
+            </label>
+            <input 
+              type="text" 
+              formControlName="exerciseTitle"
+              placeholder="Ex: Exercices d'application"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              URL du PDF
+            </label>
+            <input 
+              type="url" 
+              formControlName="exercisePdfUrl"
+              placeholder="https://example.com/exercise.pdf"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            <p class="text-gray-500 text-xs mt-2">Lien vers le fichier PDF de l'exercice</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Difficulté
+            </label>
+            <select 
+              formControlName="exerciseDifficulty"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              <option value="EASY">Facile</option>
+              <option value="MEDIUM">Moyen</option>
+              <option value="HARD">Difficile</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Submit Error -->
+        @if (submitError()) {
+          <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+            <p class="text-red-600 text-sm">{{ submitError() }}</p>
+          </div>
+        }
+
+        <!-- Actions -->
+        <div class="flex gap-3">
+          <button 
+            type="submit"
+            [disabled]="!isEditMode() && lessonForm.invalid"
+            class="btn-primary flex-1 disabled:opacity-50 disabled:cursor-not-allowed">
+            @if (isEditMode()) {
+              ✔ Enregistrer les modifications
+            } @else {
+              ➕ Créer la leçon
+            }
+          </button>
+          <a 
+            routerLink="/lessons"
+            class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg transition-colors text-center">
+            Annuler
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

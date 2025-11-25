@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "name": "Mathématiques",
+    "description": "Algèbre, géométrie et analyse mathématique",
+    "classYearId": 11,
+    "manualPath": "/assets/manuals/math-2eme-secondaire.pdf",
+    "thumbnailUrl": "https://via.placeholder.com/300x200/3B82F6/ffffff?text=Math",
+    "slug": "mathematiques"
+  },
+  {
+    "id": 2,
+    "name": "Physique-Chimie",
+    "description": "Sciences physiques et chimiques",
+    "classYearId": 11,
+    "manualPath": "/assets/manuals/physique-2eme-secondaire.pdf",
+    "thumbnailUrl": "https://via.placeholder.com/300x200/8B5CF6/ffffff?text=Physique",
+    "slug": "physique-chimie"
+  },
+  {
+    "id": 3,
+    "name": "Français",
+    "description": "Langue française et littérature",
+    "classYearId": 11,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/10B981/ffffff?text=Francais",
+    "slug": "francais"
+  },
+  {
+    "id": 4,
+    "name": "Sciences de la Vie et de la Terre",
+    "description": "Biologie et géologie",
+    "classYearId": 11,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/F59E0B/ffffff?text=SVT",
+    "slug": "svt"
+  },
+  {
+    "id": 5,
+    "name": "Philosophie",
+    "description": "Introduction à la pensée philosophique",
+    "classYearId": 12,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/EF4444/ffffff?text=Philosophie",
+    "slug": "philosophie"
+  },
+  {
+    "id": 6,
+    "name": "Arabe",
+    "description": "Langue arabe et littérature",
+    "classYearId": 11,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/06B6D4/ffffff?text=Arabe",
+    "slug": "arabe"
+  },
+  {
+    "id": 7,
+    "name": "Histoire-Géographie",
+    "description": "Histoire et géographie de la Tunisie et du monde",
+    "classYearId": 11,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/EC4899/ffffff?text=Histoire",
+    "slug": "histoire-geographie"
+  },
+  {
+    "id": 8,
+    "name": "Mathématiques",
+    "description": "Mathématiques avancées",
+    "classYearId": 12,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/3B82F6/ffffff?text=Math",
+    "slug": "mathematiques-3eme"
+  },
+  {
+    "id": 9,
+    "name": "Anglais",
+    "description": "Langue anglaise",
+    "classYearId": 11,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/14B8A6/ffffff?text=English",
+    "slug": "anglais"
+  },
+  {
+    "id": 10,
+    "name": "Informatique",
+    "description": "Introduction à l'informatique et la programmation",
+    "classYearId": 11,
+    "thumbnailUrl": "https://via.placeholder.com/300x200/6366F1/ffffff?text=Info",
+    "slug": "informatique"
+  }
+]

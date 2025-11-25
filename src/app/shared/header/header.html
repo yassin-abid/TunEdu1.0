@@ -1,0 +1,96 @@
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <!-- Logo & Brand -->
+      <div class="flex items-center">
+        <a routerLink="/" class="flex items-center space-x-2">
+          <span class="text-2xl font-bold text-primary">TunEdu</span>
+          <span class="text-sm text-gray-500 hidden sm:inline">🇹🇳</span>
+        </a>
+      </div>
+
+      @if (isAuthenticated()) {
+        <!-- Navigation Links -->
+        <div class="hidden md:flex items-center space-x-4">
+          <a routerLink="/dashboard" 
+             routerLinkActive="text-primary border-b-2 border-primary"
+             [routerLinkActiveOptions]="{exact: true}"
+             class="px-3 py-2 text-gray-700 hover:text-primary transition-colors">
+            Tableau de bord
+          </a>
+          <a routerLink="/browse" 
+             routerLinkActive="text-primary border-b-2 border-primary"
+             class="px-3 py-2 text-gray-700 hover:text-primary transition-colors">
+            Parcourir
+          </a>
+          <a routerLink="/lessons" 
+             routerLinkActive="text-primary border-b-2 border-primary"
+             class="px-3 py-2 text-gray-700 hover:text-primary transition-colors">
+            Leçons
+          </a>
+          @if (isAdmin()) {
+            <a routerLink="/admin" 
+               routerLinkActive="text-primary border-b-2 border-primary"
+               class="px-3 py-2 text-gray-700 hover:text-primary transition-colors font-semibold">
+              🔧 Admin
+            </a>
+          }
+        </div>
+
+        <!-- User Menu -->
+        <div class="flex items-center relative user-menu-container">
+          <button (click)="toggleUserMenu()" 
+                  class="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+            <img [src]="currentUser()?.avatarUrl" 
+                 [alt]="currentUser()?.firstName" 
+                 class="w-8 h-8 rounded-full border-2 border-primary">
+            <span class="hidden sm:inline font-semibold text-gray-700">
+              {{ currentUser()?.firstName }}
+            </span>
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <!-- Dropdown Menu -->
+          @if (showUserMenu()) {
+            <div class="absolute right-0 top-14 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+              <div class="px-4 py-3 border-b border-gray-200">
+                <p class="text-sm font-semibold text-gray-800">
+                  {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}
+                </p>
+                <p class="text-xs text-gray-500 mt-1">{{ currentUser()?.email }}</p>
+                @if (isAdmin()) {
+                  <span class="inline-block mt-2 px-2 py-1 bg-primary/10 text-primary text-xs font-semibold rounded">
+                    Administrateur
+                  </span>
+                }
+              </div>
+              
+              <a routerLink="/profile" 
+                 (click)="showUserMenu.set(false)"
+                 class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                👤 Mon profil
+              </a>
+              
+              <button (click)="logout()" 
+                      class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                🚪 Se déconnecter
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <!-- Auth Links for non-authenticated users -->
+        <div class="flex items-center space-x-3">
+          <a routerLink="/auth/login" class="text-gray-700 hover:text-primary font-semibold">
+            Connexion
+          </a>
+          <a routerLink="/auth/register" class="btn-primary">
+            Inscription
+          </a>
+        </div>
+      }
+    </div>
+  </nav>
+</header>

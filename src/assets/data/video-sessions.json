@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "lessonId": 1,
+    "title": "Introduction aux logarithmes",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "15:30",
+    "order": 1
+  },
+  {
+    "id": 2,
+    "lessonId": 1,
+    "title": "Propriétés des logarithmes",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "22:45",
+    "order": 2
+  },
+  {
+    "id": 3,
+    "lessonId": 1,
+    "title": "Exercices résolus",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "18:20",
+    "order": 3
+  },
+  {
+    "id": 4,
+    "lessonId": 2,
+    "title": "Définition de la fonction exponentielle",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "12:15",
+    "order": 1
+  },
+  {
+    "id": 5,
+    "lessonId": 2,
+    "title": "Applications pratiques",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "20:30",
+    "order": 2
+  },
+  {
+    "id": 6,
+    "lessonId": 3,
+    "title": "Les suites arithmétiques",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "16:40",
+    "order": 1
+  },
+  {
+    "id": 7,
+    "lessonId": 3,
+    "title": "Les suites géométriques",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "19:25",
+    "order": 2
+  },
+  {
+    "id": 8,
+    "lessonId": 5,
+    "title": "Les trois lois de Newton",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "25:10",
+    "order": 1
+  },
+  {
+    "id": 9,
+    "lessonId": 10,
+    "title": "L'ADN et les gènes",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "21:50",
+    "order": 1
+  },
+  {
+    "id": 10,
+    "lessonId": 12,
+    "title": "Descartes et la conscience",
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "duration": "28:15",
+    "order": 1
+  }
+]

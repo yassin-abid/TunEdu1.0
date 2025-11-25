@@ -1,0 +1,99 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-light to-secondary py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8 card">
+    <div>
+      <h1 class="text-center text-3xl font-extrabold text-gray-900">TunEdu</h1>
+      <h2 class="mt-6 text-center text-2xl font-bold text-gray-900">Connexion</h2>
+      <p class="mt-2 text-center text-sm text-gray-600">
+        Ou
+        <a routerLink="/auth/register" class="font-medium text-primary hover:text-primary-dark">
+          créez un nouveau compte
+        </a>
+      </p>
+    </div>
+
+    @if (isAccountLocked()) {
+      <div class="rounded-md bg-red-50 p-4">
+        <div class="flex">
+          <div class="ml-3">
+            <h3 class="text-sm font-medium text-red-800">
+              Compte bloqué temporairement. Réessayez plus tard.
+            </h3>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+        @if (errorMessage()) {
+          <div class="rounded-md bg-red-50 p-4">
+            <p class="text-sm text-red-800">{{ errorMessage() }}</p>
+          </div>
+        }
+
+        <div class="space-y-4">
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">
+              Adresse email
+            </label>
+            <input
+              id="email"
+              formControlName="email"
+              type="email"
+              autocomplete="email"
+              class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+              placeholder="Email"
+            />
+            @if (email?.invalid && email?.touched) {
+              <p class="mt-2 text-sm text-red-600">
+                @if (email?.errors?.['required']) {
+                  Ce champ est obligatoire
+                }
+                @if (email?.errors?.['email']) {
+                  L'email doit être valide
+                }
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">
+              Mot de passe
+            </label>
+            <input
+              id="password"
+              formControlName="password"
+              type="password"
+              autocomplete="current-password"
+              class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
+              placeholder="Mot de passe"
+            />
+            @if (password?.invalid && password?.touched) {
+              <p class="mt-2 text-sm text-red-600">
+                @if (password?.errors?.['required']) {
+                  Ce champ est obligatoire
+                }
+                @if (password?.errors?.['minlength']) {
+                  Le mot de passe doit contenir au moins 6 caractères
+                }
+              </p>
+            }
+          </div>
+        </div>
+
+        <div>
+          <button
+            type="submit"
+            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
+          >
+            Se connecter
+          </button>
+        </div>
+
+        <div class="text-center text-sm text-gray-600">
+          <p>Comptes de test:</p>
+          <p class="mt-1">Étudiant: student@tunedu.tn / password123</p>
+          <p>Admin: admin@tunedu.tn / admin123</p>
+        </div>
+      </form>
+    }
+  </div>
+</div>
