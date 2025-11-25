@@ -190,5 +190,10 @@
         }
       </div>
     }
+
+    <!-- Chatbot -->
+    @if (lesson()) {
+      <app-chatbot [context]="chatContext()" position="bottom-right"></app-chatbot>
+    }
   </div>
 </div>

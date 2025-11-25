@@ -7,10 +7,12 @@ import { DataService } from '../../../core/services/data.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { ActivityService } from '../../../core/services/activity.service';
 import { Lesson, VideoSession, Exercise, Comment } from '../../../core/models/content.model';
+import { Chatbot } from '../../../shared/chatbot/chatbot';
+import { ChatContext } from '../../../core/services/chat';
 
 @Component({
   selector: 'app-lesson-detail',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, Chatbot],
   templateUrl: './lesson-detail.html',
   styleUrl: './lesson-detail.css',
 })
@@ -48,6 +50,17 @@ export class LessonDetail implements OnInit {
     const subjectId = this.lesson()?.subjectId;
     return subjectId ? this.dataService.getSubjectById(subjectId) : null;
   });
+
+  // Chatbot context
+  chatContext = computed<ChatContext>(() => ({
+    type: 'lesson',
+    data: {
+      id: this.lesson()?.id,
+      title: this.lesson()?.title,
+      summary: this.lesson()?.summary,
+      subjectName: this.subject()?.name
+    }
+  }));
 
   // Voting
   userVote = computed(() => {
