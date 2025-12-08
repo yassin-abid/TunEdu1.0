@@ -1,59 +1,109 @@
-# TunEdu 1.0
+# **TUNEDU 1.0**  
+*Empowering Learning Through Innovative, Seamless Education Experiences*
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+![last-commit](https://img.shields.io/github/last-commit/yassin-abid/TunEdu1.0?style=flat&logo=git&logoColor=white&color=0080ff)
+![repo-top-language](https://img.shields.io/github/languages/top/yassin-abid/TunEdu1.0?style=flat&color=0080ff)
+![repo-language-count](https://img.shields.io/github/languages/count/yassin-abid/TunEdu1.0?style=flat&color=0080ff)
 
-## Development server
+### **Built with:**
+![JSON](https://img.shields.io/badge/JSON-000000.svg?style=flat&logo=JSON&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-000000.svg?style=flat&logo=Markdown&logoColor=white)
+![npm](https://img.shields.io/badge/npm-CB3837.svg?style=flat&logo=npm&logoColor=white)
+![Autoprefixer](https://img.shields.io/badge/Autoprefixer-DD3735.svg?style=flat&logo=Autoprefixer&logoColor=white)
+![PostCSS](https://img.shields.io/badge/PostCSS-DD3A0A.svg?style=flat&logo=PostCSS&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat&logo=JavaScript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?style=flat&logo=TypeScript&logoColor=white)
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
+## **📑 Table of Contents**
+- [Overview](#overview)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Usage](#usage)
+  - [Testing](#testing)
+
+---
+
+## **📘 Overview**
+
+**TunEdu 1.0** is a comprehensive, Angular‑based educational platform designed for scalable and interactive learning environments.  
+It combines modern frontend architecture with AI‑powered assistance to deliver a seamless experience for both students and educators.
+
+### **Why TunEdu 1.0?**
+
+This project helps developers rapidly build and deploy feature‑rich educational applications with a strong focus on modularity, security, and user engagement.
+
+### ✅ **Core Features**
+- 🧩 **Modular Architecture**  
+  Built with Angular 20+ for scalable and maintainable codebases.
+
+- 🤖 **AI Chatbot Integration**  
+  Powered by Google Gemini API for context‑aware pedagogical support.
+
+- 🔒 **Secure Routing & Authentication**  
+  Includes route guards and user management for protected access.
+
+- 📚 **Content Management System**  
+  Create, edit, and organize lessons, subjects, videos, and exercises.
+
+- 🎨 **Customizable UI**  
+  Tailwind CSS ensures a cohesive and adaptable design system.
+
+- ⚙️ **Environment & Build Configurations**  
+  Streamlined workflows for development, testing, and deployment.
+
+---
+
+## **🚀 Getting Started**
+
+### **Prerequisites**
+Make sure you have the following installed:
+
+- **Programming Language:** TypeScript  
+- **Package Manager:** npm
+
+---
+
+## **📦 Installation**
+
+Clone the repository and install dependencies:
+
+```sh
+git clone https://github.com/yassin-abid/TunEdu1.0
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navigate into the project:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+cd TunEdu1.0
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Install dependencies:
 
-```bash
-ng generate --help
+```sh
+npm install
 ```
 
-## Building
+---
 
-To build the project run:
+## **▶️ Usage**
 
-```bash
-ng build
+Start the development server:
+
+```sh
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## **🧪 Testing**
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+TunEdu 1.0 uses the **{test_framework}** test framework.
 
-```bash
-ng test
+Run the test suite:
+
+```sh
+npm test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
